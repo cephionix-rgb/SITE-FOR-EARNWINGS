@@ -96,8 +96,9 @@ export const INSTRUCTORS: Instructor[] = [];
  *
  * Set at BUILD time with the env var VITE_APP_HOST_URL (no trailing slash), e.g.
  *   VITE_APP_HOST_URL=https://app.earnwings.org npm run build
- * or by adding it to .env.production. The fallback below is a temporary
- * Cloudflare tunnel and WILL change: update the env var, then rebuild and deploy.
+ * or by adding it to .env.production. The fallback is the permanent app host (6 Dec 2026:
+ * it used to be a temporary trycloudflare tunnel that died, leaving /live blank and the
+ * download links dead).
  *
  * Two other places must agree with it, or the live view stays blank:
  *   1. This site's CSP frame-src (vercel.json and public/_headers) must allow the
@@ -108,7 +109,7 @@ export const INSTRUCTORS: Instructor[] = [];
  *      https://localhost`, which must also list https://earnwings.org.
  */
 export const APP_HOST_URL: string = (
-  (import.meta.env.VITE_APP_HOST_URL as string | undefined) || "https://optimal-bufing-joshua-villas.trycloudflare.com"
+  (import.meta.env.VITE_APP_HOST_URL as string | undefined) || "https://app.earnwings.org"
 ).replace(/\/+$/, "");
 
 /**
