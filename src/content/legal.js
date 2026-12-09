@@ -128,7 +128,7 @@ export const TERMS = [
       { t: "sub", text: "7.5 Your own content" },
       { t: "p", text: "Notes and files you upload stay yours. You give us a limited licence to store, process and display them only to provide the Service to you, for example so Captain Aezon can answer from your notes. We do not sell them." },
       { t: "sub", text: "7.6 Third-party material" },
-      { t: "p", text: "Some maps, data, models, fonts and software libraries are licensed to us by others. Their owners keep their rights, their licence terms apply to that material, and nothing in these terms restricts any right those licences give you. Where an open licence lets you obtain the corresponding source, write to support@earnwings.org. The required notices are in [Licence notices](#credits)." },
+      { t: "p", text: "Some maps, data, models, fonts and software libraries are licensed to us by others. Their owners keep their rights, their licence terms apply to that material, and nothing in these terms restricts any right those licences give you. Where an open licence lets you obtain the corresponding source, write to support@earnwings.org. The required notices are on the [Licences](/licences) page." },
       { t: "sub", text: "7.7 Copying is a crime, not only a breach of these terms" },
       { t: "callout", title: "Criminal offences under Indian law", text: "Copying, distributing or selling EarnWings content or the app without our written permission is infringement of copyright. Under **section 63 of the Copyright Act, 1957**, knowingly infringing copyright is a criminal offence punishable with imprisonment of six months to three years and a fine of ₹50,000 to ₹2,00,000. Getting around our technical protections (encryption, screenshot blocking, device checks, watermarks) is a separate offence under **section 65A** of the same Act. Accessing, downloading or extracting our data or code without permission can also lead to compensation claims under **section 43** and prosecution under **section 66 of the Information Technology Act, 2000**. Our notes carry an invisible watermark linked to the account that opened them, so leaked copies can be traced back. We report infringement to the police and pursue it in court." },
       { t: "sub", text: "7.8 Enforcement and reporting" },
@@ -216,6 +216,12 @@ export const TERMS = [
 
 export const CREDITS_INTRO =
   "Notices required by the licences of material we use from others. Each owner keeps its rights, and listing it does not mean it endorses EarnWings.";
+
+export const CREDITS_UPDATED = "9 December 2026";
+
+/** GPL written offer for the converted FlightGear aircraft and other copyleft material. */
+export const CREDITS_SOURCE_OFFER =
+  "Some aircraft models are converted from FlightGear models licensed under the GNU General Public License. For at least three years from when we last ship them, anyone may ask for the complete corresponding source (the original model files and the tools and settings we used to convert them) by writing to support@earnwings.org. We send it free of charge, apart from the cost of physically sending it if you ask for it on a disc. The same applies to any other material whose licence gives you a right to its source.";
 
 export const CREDITS_CATEGORIES = [
   "Maps and geodata",
@@ -529,18 +535,6 @@ export const CREDITS = [
     "sourceUrl": "https://sketchfab.com",
     "attribution": "\"Airport Catering Truck\" by spot1studios; \"Tata Nano\" by BumpkinCZ; \"2015 Hyundai Tucson\" by razor24; \"Suzuki Carry Minivan\" by ProPolyModels; \"Generic Town Bus\" by own.guest; \"Airport baggage equipment (cart) lowpoly\" and \"Aircraft tractor lowpoly model\" by propmaker1; \"Generic passenger car pack\" and \"Generic civil service vehicles pack\" by Comrade1280; \"Suzuki Swift\" by Casacade Models; \"GPU (Aiport Ground Power Unit)\" by omri_ha_muglob; \"Airport Luggage Cart\" by Dayvable; \"Airport Fuel Truck\" by Nguyentuannghia 64 — all CC BY 4.0, changes made (rescaled, levels of detail, repainted)",
     "notes": "Vehicle makes and models are trademarks of their owners; no affiliation or endorsement is implied."
-  },
-  {
-    "id": "selendis-kit",
-    "category": "3D models",
-    "name": "Selendis Airport 3D and Park Concept 3D",
-    "provider": "Selendis (CGTrader)",
-    "usedFor": "Selected airport props, trees, surface textures and cinematic renders.",
-    "licence": "CGTrader Royalty Free License (purchased)",
-    "licenceUrl": "https://www.cgtrader.com/pages/terms-and-conditions",
-    "sourceUrl": "https://www.cgtrader.com/3d-models/exterior/other/selendis-airport",
-    "attribution": "Includes assets from Selendis Airport 3D (CGTrader), used under licence",
-    "notes": "Purchased assets; not redistributable."
   },
   {
     "id": "poly-haven",

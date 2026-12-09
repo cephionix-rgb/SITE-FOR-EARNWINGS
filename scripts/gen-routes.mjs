@@ -29,6 +29,9 @@ import {
   TERMS_UPDATED,
   CREDITS,
   CREDITS_INTRO,
+  CREDITS_CATEGORIES,
+  CREDITS_SOURCE_OFFER,
+  CREDITS_UPDATED,
 } from "../src/content/legal.js";
 import {
   HERO_H1,
@@ -175,6 +178,13 @@ const ROUTES = {
       "EARNWINGS refunds: website and Windows plans refunded in full within 7 days, unused boost Fuel pro rata. App Store and Play buys are refunded by Apple or Google.",
     ogTitle: "Refund and Cancellation Policy | EARNWINGS",
     ogDescription: "Ask within 7 days of paying. How much comes back, and how to ask.",
+  },
+  licences: {
+    title: "Licences and Notices | EARNWINGS",
+    description:
+      "Licence notices for the open maps, terrain, imagery, models, fonts and software used in EARNWINGS, and how to ask for the source of GPL-licensed aircraft models.",
+    ogTitle: "Licences and Notices | EARNWINGS",
+    ogDescription: "Licence notices for open material used in EARNWINGS.",
   },
   copyright: {
     title: "Copyright & Intellectual Property | EARNWINGS",
@@ -550,9 +560,17 @@ const legalBlockHtml = (b) => {
 SHELLS.terms =
   `<h1>Terms of Service</h1><p>${esc(TERMS_STATUS)}. Last updated ${esc(TERMS_UPDATED)}.</p>` +
   TERMS.map((t) => `<h2>${esc(t.title)}</h2>${t.blocks.map(legalBlockHtml).join("")}`).join("") +
-  `<h2>Licence notices</h2><p>${esc(CREDITS_INTRO)}</p><ul>` +
-  CREDITS.map((x) => `<li><strong>${esc(x.name)}</strong> (<a href="${esc(x.licenceUrl)}">${esc(x.licence)}</a>): ${esc(x.attribution)}</li>`).join("") +
-  "</ul>";
+  `<h2>Licence notices</h2><p>${esc(CREDITS_INTRO)} The full list is on the <a href="/licences">Licences</a> page.</p>`;
+SHELLS.licences =
+  `<h1>Licences</h1><p>Last updated ${esc(CREDITS_UPDATED)}.</p><p>${esc(CREDITS_INTRO)}</p>` +
+  `<h2>Getting the source</h2><p>${esc(CREDITS_SOURCE_OFFER)}</p>` +
+  CREDITS_CATEGORIES.map((cat) => {
+    const items = CREDITS.filter((x) => x.category === cat);
+    if (!items.length) return "";
+    return `<h2>${esc(cat)}</h2><ul>` +
+      items.map((x) => `<li><strong>${esc(x.name)}</strong>: ${esc(x.usedFor)} ${esc(x.attribution)}. Licence: <a href="${esc(x.licenceUrl)}">${esc(x.licence)}</a>.${x.notes ? ` ${esc(x.notes)}` : ""}</li>`).join("") +
+      "</ul>";
+  }).join("");
 
 /** Human-readable crumb label per route. */
 const CRUMB = {
@@ -567,6 +585,7 @@ const CRUMB = {
   terms: "Terms of Service",
   refunds: "Refund policy",
   copyright: "Copyright & IP",
+  licences: "Licences",
   guide: "Pilot Guide",
   live: "Live at our airports",
   "whats-new": "What's new",
@@ -888,6 +907,7 @@ const PRIORITY = {
   terms: "0.3",
   refunds: "0.3",
   copyright: "0.3",
+  licences: "0.3",
   guide: "0.8",
   live: "0.6",
   "whats-new": "0.6",
@@ -906,7 +926,7 @@ const urls = [
   ...Object.keys(ROUTES).filter((route) => !ROUTES[route].canonical).map((route) => ({
     loc: `${ORIGIN}/${route}`,
     priority: ROUTES[route].priority || PRIORITY[route] || "0.5",
-    changefreq: ["privacy", "terms", "refunds", "copyright", "delete-account"].includes(route) ? "yearly" : "monthly",
+    changefreq: ["privacy", "terms", "refunds", "copyright", "licences", "delete-account"].includes(route) ? "yearly" : "monthly",
   })),
 ];
 writeFileSync(

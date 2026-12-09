@@ -17,5 +17,7 @@ export const COMPANY: string;
 export const SUPPORT: string;
 export const TERMS: TermsSection[];
 export const CREDITS_INTRO: string;
+export const CREDITS_UPDATED: string;
+export const CREDITS_SOURCE_OFFER: string;
 export const CREDITS_CATEGORIES: string[];
 export const CREDITS: Credit[];

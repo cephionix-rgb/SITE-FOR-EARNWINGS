@@ -2,7 +2,6 @@ import { FileWarning, Gavel, TriangleAlert } from "lucide-react";
 import { LegalShell, Section, Sub, Callout, NoteCard, Bullets, DontList, DoList } from "../components/Legal";
 import { Inline } from "../components/guide/GuideBlocks";
 import {
-  CREDITS,
   CREDITS_INTRO,
   TERMS,
   TERMS_STATUS,
@@ -44,15 +43,10 @@ function LegalBlockView({ b }: { b: LegalBlock }) {
 function Credits() {
   return (
     <Section title="Licence notices" id="credits">
-      <p className="text-[14px]">{CREDITS_INTRO}</p>
-      <ul className="mt-2 flex flex-col gap-1.5 text-[13px] leading-relaxed" style={{ color: "#2b3f66" }}>
-        {CREDITS.map((c) => (
-          <li key={c.id} className="break-words">
-            <strong style={{ color: "#0D1629" }}>{c.name}</strong>{" "}
-            (<a href={c.licenceUrl} target="_blank" rel="noopener noreferrer" className="underline">{c.licence}</a>): {c.attribution}
-          </li>
-        ))}
-      </ul>
+      <p className="text-[14px]">
+        {CREDITS_INTRO} The full list is on the{" "}
+        <a href="/licences" className="underline">Licences</a> page.
+      </p>
     </Section>
   );
 }

@@ -21,6 +21,7 @@ const PrivacyPage = lazy(() => import("./pages/PrivacyPage").then((m) => ({ defa
 const TermsPage = lazy(() => import("./pages/TermsPage").then((m) => ({ default: m.TermsPage })));
 // Refund and cancellation policy (Razorpay asks for a public one).
 const RefundsPage = lazy(() => import("./pages/RefundsPage").then((m) => ({ default: m.RefundsPage })));
+const LicencesPage = lazy(() => import("./pages/LicencesPage").then((m) => ({ default: m.LicencesPage })));
 const CopyrightPage = lazy(() => import("./pages/CopyrightPage").then((m) => ({ default: m.CopyrightPage })));
 // Account deletion (the URL Google Play's Data safety form asks for) and support.
 const DeleteAccountPage = lazy(() => import("./pages/DeleteAccountPage").then((m) => ({ default: m.DeleteAccountPage })));
@@ -79,6 +80,9 @@ export default function App() {
     case "/terms": page = <TermsPage />; break;
     case "/refunds": page = <RefundsPage />; break;
     case "/copyright": page = <CopyrightPage />; break;
+    case "/licences":
+    case "/licenses":
+    case "/credits": page = <LicencesPage />; break;
     case "/delete-account": page = <DeleteAccountPage />; break;
     case "/support":
     case "/contact": page = <SupportPage />; break;
